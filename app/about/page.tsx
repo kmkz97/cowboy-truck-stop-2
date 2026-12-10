@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
-import { site } from "@/lib/site";
+import { canonical, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About This 24-Hour Truck Stop in Marshall, TX",
   description:
-    "Cowboy Truck Stop 2 is a 24-hour I-20 stop in Marshall, Texas — Mobil fuel, Desi Dhaba, a workshop, and the basics drivers count on.",
+    "Cowboy Truck Stop 2 is a 24-hour I-20 stop at 304 I-20 in Marshall, TX — Mobil fuel, a workshop, and Desi Dhaba, a halal Pakistani and Indian restaurant.",
+  alternates: {
+    canonical: canonical("/about"),
+  },
 };
 
 export default function AboutPage() {
@@ -15,8 +18,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About the stop"
-        title="A working stop on a working highway."
-        description="Cowboy Truck Stop 2 sits on I-20 in Marshall. Drivers come off for diesel, a plate from Desi Dhaba, a restroom that works, and enough Wi-Fi to check the next load. Locals use it the same way — fuel, food, and a store that does not close."
+        title="A 24-hour truck stop on I-20 in Marshall, TX."
+        description="Cowboy Truck Stop 2 sits at 304 I-20 in Marshall, TX. Drivers come off for diesel, a halal plate from Desi Dhaba, a restroom that works, and enough Wi-Fi to check the next load. Locals use it the same way — fuel, food, and a store that does not close."
       />
 
       <section className="site-shell pb-16 md:pb-24">
@@ -25,7 +28,7 @@ export default function AboutPage() {
             <p>
               East Texas interstates are long, and the good exits are the ones you
               remember. We keep this lot simple: Mobil pumps that stay open,
-              a dhaba that cooks like a kitchen instead of a warmer, and a
+              a halal dhaba that cooks like a kitchen instead of a warmer, and a
               workshop when something on the truck cannot wait.
             </p>
             <p>
@@ -34,9 +37,10 @@ export default function AboutPage() {
               pointed back toward Dallas or Shreveport without a runaround.
             </p>
             <p>
-              If you are new to Marshall, you will find us at 304 I-20. Pull in
-              for gasoline or diesel, grab chai and a paratha, use the restroom,
-              and get back on the road. That is the whole pitch.
+              If you are new to Marshall, you will find us at 304 I-20, Marshall,
+              TX 75672. Pull in for gasoline or diesel, grab chai and a paratha
+              at Desi Dhaba, use the restroom, and get back on the road. That is
+              the whole pitch.
             </p>
           </div>
 
@@ -46,7 +50,7 @@ export default function AboutPage() {
               {[
                 ["Location", site.address.full],
                 ["Fuel", "Mobil · 24 hours"],
-                ["Kitchen", "Desi Dhaba · 6 AM – 10 PM"],
+                ["Kitchen", `Desi Dhaba · ${site.restaurant.hoursShort} · Halal`],
                 ["Phone", site.phone.display],
               ].map(([label, value]) => (
                 <div key={label}>
@@ -66,7 +70,7 @@ export default function AboutPage() {
             },
             {
               title: "Food worth the exit",
-              copy: "Desi Dhaba is why a lot of drivers remember this stop. Real plates, not just fried snacks.",
+              copy: "Desi Dhaba is why a lot of drivers remember this stop. Halal Pakistani and Indian plates, not just fried snacks.",
             },
             {
               title: "Help when you need it",

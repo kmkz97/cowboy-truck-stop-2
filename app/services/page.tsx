@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
-import { services } from "@/lib/site";
+import { canonical, services } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Fuel, Parking & Truck Services in Marshall, TX",
   description:
-    "Mobil fuel, a workshop, restrooms, Wi-Fi, a 24-hour store, and truck parking at Cowboy Truck Stop 2 in Marshall, Texas.",
+    "24-hour Mobil fuel, diesel, truck parking, a workshop, restrooms, and Wi-Fi at Cowboy Truck Stop 2, 304 I-20, Marshall, TX 75672.",
+  alternates: {
+    canonical: canonical("/services"),
+  },
 };
 
 export default function ServicesPage() {
@@ -15,8 +18,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Everything you came off I-20 for."
-        description="Mobil pumps, a workshop, working restrooms, Wi-Fi, a store that never closes, and room to park the truck. Fuel lives here with the rest of the stop — no extra trip around the lot."
+        title="Truck stop services in Marshall, TX."
+        description="24-hour Mobil pumps, a workshop, working restrooms, Wi-Fi, a store that never closes, and room to park the truck at 304 I-20 in Marshall. Fuel lives here with the rest of the stop — no extra trip around the lot."
       />
 
       <section className="site-shell pb-16 md:pb-24">

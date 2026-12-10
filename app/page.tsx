@@ -1,6 +1,18 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { amenities, site } from "@/lib/site";
+import { amenities, canonical, site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: `24-Hour Truck Stop in Marshall, TX | ${site.name}`,
+  },
+  description:
+    "Cowboy Truck Stop 2 is a 24-hour truck stop at 304 I-20 in Marshall, TX — Mobil fuel, diesel, parking, a workshop, and Desi Dhaba, a halal Pakistani and Indian restaurant.",
+  alternates: {
+    canonical: canonical("/"),
+  },
+};
 
 export default function HomePage() {
   return (
@@ -21,12 +33,13 @@ export default function HomePage() {
           <div>
             <p className="eyebrow reveal">I-20 · Marshall, Texas</p>
             <h1 className="font-display reveal reveal-delay-1 mt-4 max-w-xl text-4xl leading-[1.05] text-cream sm:text-5xl md:text-6xl">
-              Fuel up. Eat well. Get back on the road.
+              24-Hour Truck Stop in Marshall, TX on I-20
             </h1>
             <p className="reveal reveal-delay-2 mt-5 max-w-xl text-base text-tan md:text-lg">
-              Cowboy Truck Stop 2 is a 24-hour Mobil stop on I-20 with Desi Dhaba
-              inside, a workshop on site, working restrooms, Wi-Fi, and the usual
-              truck-stop jazz. Come off the interstate. We will get you sorted.
+              Cowboy Truck Stop 2 is a 24-hour Mobil stop at 304 I-20 in Marshall,
+              TX, with Desi Dhaba — a halal Pakistani and Indian restaurant —
+              inside, plus a workshop, restrooms, Wi-Fi, and the usual truck-stop
+              jazz. Come off the interstate. We will get you sorted.
             </p>
             <div className="reveal reveal-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={`tel:${site.phone.raw}`} className="btn btn-primary">
@@ -44,7 +57,7 @@ export default function HomePage() {
             <dl className="reveal reveal-delay-3 mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6">
               {[
                 ["Fuel & store", site.hours.fuel],
-                ["Desi Dhaba", "6 AM – 10 PM"],
+                ["Desi Dhaba", site.restaurant.hoursShort],
                 ["Phone", site.phone.display],
               ].map(([label, value]) => (
                 <div key={label}>
@@ -106,16 +119,17 @@ export default function HomePage() {
               Desi Dhaba
             </h2>
             <p className="mt-4 max-w-xl text-tan md:text-lg">
-              Indian and Pakistani food inside the truck stop — the kind of plates
-              drivers talk about on the next stretch. Butter chicken, biryani,
-              paratha, chai. Dine in or take it to go. Open 6 AM to 10 PM every day.
+              Halal Pakistani and Indian food inside the truck stop — the kind of
+              plates drivers talk about on the next stretch. Butter chicken,
+              biryani, paratha, chai. Dine in or take it to go. Open 10 AM to 10 PM
+              every day.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/eat" className="btn btn-cream">
                 See the kitchen
               </Link>
-              <a href={`tel:${site.phone.raw}`} className="btn btn-ghost">
-                Call for pickup
+              <a href={`tel:${site.restaurant.phone.raw}`} className="btn btn-ghost">
+                Call {site.restaurant.phone.display}
               </a>
             </div>
           </div>

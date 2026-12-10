@@ -17,8 +17,9 @@ export function Footer() {
           </Link>
           <p className="mt-4 max-w-sm text-sm text-tan">{site.tagline}</p>
           <p className="mt-3 max-w-sm text-sm text-tan/80">
-            A working I-20 stop in Marshall — Mobil fuel, Desi Dhaba, a workshop, and the basics
-            that get you back on the highway.
+            A 24-hour I-20 stop in Marshall, TX — Mobil fuel, Desi Dhaba (halal
+            Pakistani and Indian), a workshop, and the basics that get you back on
+            the highway.
           </p>
         </div>
 
@@ -49,7 +50,13 @@ export function Footer() {
               </a>
             </li>
             <li>Fuel & store: {site.hours.fuel}</li>
-            <li>Desi Dhaba: {site.hours.restaurant}</li>
+            <li>
+              Desi Dhaba:{" "}
+              <a href={`tel:${site.restaurant.phone.raw}`} className="hover:text-cream">
+                {site.restaurant.phone.display}
+              </a>
+            </li>
+            <li>Desi Dhaba hours: {site.restaurant.hours}</li>
           </ul>
         </div>
       </div>

@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
-import { site } from "@/lib/site";
+import { canonical, site } from "@/lib/site";
 import "./globals.css";
 
 const slab = localFont({
@@ -25,11 +25,15 @@ const body = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Marshall, TX`,
-    template: `%s · ${site.name}`,
+    default: `24-Hour Truck Stop in Marshall, TX | ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
+  alternates: {
+    canonical: canonical("/"),
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "32x32" },
@@ -41,15 +45,16 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: `${site.name} · Marshall, TX`,
+    title: `24-Hour Truck Stop in Marshall, TX | ${site.name}`,
     description: site.description,
+    url: site.url,
     locale: "en_US",
     type: "website",
     images: [{ url: "/logo.png", alt: site.name }],
   },
   twitter: {
     card: "summary",
-    title: `${site.name} · Marshall, TX`,
+    title: `24-Hour Truck Stop in Marshall, TX | ${site.name}`,
     description: site.description,
     images: ["/logo.png"],
   },

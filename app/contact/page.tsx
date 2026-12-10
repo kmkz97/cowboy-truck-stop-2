@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { site } from "@/lib/site";
+import { canonical, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact & Hours | Cowboy Truck Stop 2, Marshall, TX",
   description:
-    "Find Cowboy Truck Stop 2 at 304 I-20, Marshall, TX 75672. Call (903) 938-3466 for fuel, the workshop, or Desi Dhaba.",
+    "Find Cowboy Truck Stop 2 at 304 I-20, Marshall, TX 75672. Call (903) 938-3466 for the 24-hour stop. Desi Dhaba: (903) 702-7918, 10 AM–10 PM daily.",
+  alternates: {
+    canonical: canonical("/contact"),
+  },
 };
 
 export default function ContactPage() {
@@ -13,8 +16,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Hours & location"
-        title="Pull off I-20. We are right there."
-        description="304 I-20, Marshall, Texas. Call the stop if you need the workshop, a pickup order, or just want to know the lot is clear."
+        title="Cowboy Truck Stop 2 in Marshall, TX — hours, phone, and directions."
+        description="304 I-20, Marshall, TX 75672. Call the stop if you need the workshop or just want to know the lot is clear. For Desi Dhaba pickup, use the restaurant number."
       />
 
       <section className="site-shell pb-16 md:pb-24">
@@ -48,7 +51,22 @@ export default function ContactPage() {
                 {site.phone.display}
               </a>
               <p className="mt-2 text-sm text-tan">
-                Best number for the stop, the store, and the workshop.
+                Main number for the stop, the store, and the workshop.
+              </p>
+              <p className="mt-4 text-sm text-tan">
+                Secondary:{" "}
+                <a href={`tel:${site.phoneSecondary.raw}`} className="text-cream hover:underline">
+                  {site.phoneSecondary.display}
+                </a>
+              </p>
+              <p className="mt-4 border-t border-line pt-4 text-sm text-tan">
+                Desi Dhaba:{" "}
+                <a
+                  href={`tel:${site.restaurant.phone.raw}`}
+                  className="text-cream hover:underline"
+                >
+                  {site.restaurant.phone.display}
+                </a>
               </p>
             </div>
 
@@ -61,7 +79,7 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-start justify-between gap-4 border-b border-line pb-3">
                   <span className="text-tan">Desi Dhaba</span>
-                  <span className="text-right text-cream">{site.hours.restaurant}</span>
+                  <span className="text-right text-cream">{site.restaurant.hours}</span>
                 </li>
                 <li className="flex items-start justify-between gap-4">
                   <span className="text-tan">Workshop</span>

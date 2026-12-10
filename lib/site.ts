@@ -1,9 +1,19 @@
+export const siteUrl = "https://cowboytruckstop2.com";
+
+export function canonical(path = "/") {
+  if (path === "/") {
+    return siteUrl;
+  }
+  return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export const site = {
   name: "Cowboy Truck Stop 2",
   shortName: "Cowboy 2",
+  url: siteUrl,
   tagline: "Fuel up. Eat well. Get back on the road.",
   description:
-    "Cowboy Truck Stop 2 is an I-20 stop in Marshall, Texas — Mobil fuel, Desi Dhaba Indian and Pakistani food, a workshop, restrooms, Wi-Fi, and the truck-stop basics drivers actually need.",
+    "Cowboy Truck Stop 2 is a 24-hour truck stop on I-20 in Marshall, TX — Mobil fuel, a workshop, restrooms, Wi-Fi, and Desi Dhaba, a halal Pakistani and Indian restaurant inside the stop.",
   address: {
     line1: "304 I-20",
     city: "Marshall",
@@ -12,14 +22,22 @@ export const site = {
     country: "United States",
     full: "304 I-20, Marshall, TX 75672, United States",
   },
+  geo: {
+    latitude: 32.4903,
+    longitude: -94.3549,
+  },
   phone: {
     raw: "+19039383466",
     display: "(903) 938-3466",
   },
+  phoneSecondary: {
+    raw: "+19039349895",
+    display: "(903) 934-9895",
+  },
   hours: {
     fuel: "Open 24 hours",
     store: "Open 24 hours",
-    restaurant: "6:00 AM – 10:00 PM daily",
+    restaurant: "10:00 AM – 10:00 PM daily",
     workshop: "Daytime service — call ahead",
   },
   maps: {
@@ -30,6 +48,17 @@ export const site = {
       "https://www.google.com/maps/dir/?api=1&destination=304+I-20,+Marshall,+TX+75672",
   },
   exit: "I-20, Marshall, Texas",
+  restaurant: {
+    name: "Desi Dhaba",
+    phone: {
+      raw: "+19037027918",
+      display: "(903) 702-7918",
+    },
+    hours: "10:00 AM – 10:00 PM daily",
+    hoursShort: "10 AM – 10 PM",
+    menuUrl: "https://punjabidhabamarshall.com",
+    cuisine: "halal Pakistani and Indian food",
+  },
 };
 
 export const navLinks = [
@@ -49,7 +78,7 @@ export const amenities = [
   {
     title: "Desi Dhaba",
     href: "/eat",
-    copy: "Indian and Pakistani home-style cooking — biryani, curries, paratha, and chai.",
+    copy: "Halal Pakistani and Indian home-style cooking — biryani, curries, paratha, and chai.",
   },
   {
     title: "Workshop",
