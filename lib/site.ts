@@ -1,4 +1,4 @@
-export const siteUrl = "https://cowboytruckstop2.com";
+export const siteUrl = "https://www.cowboytruckstop2.com";
 
 export function canonical(path = "/") {
   if (path === "/") {

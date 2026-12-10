@@ -44,30 +44,39 @@ export default function ContactPage() {
 
             <div className="card p-6">
               <p className="eyebrow">Phone</p>
-              <a
-                href={`tel:${site.phone.raw}`}
-                className="mt-3 block font-display text-3xl text-cream"
-              >
-                {site.phone.display}
-              </a>
-              <p className="mt-2 text-sm text-tan">
-                Main number for the stop, the store, and the workshop.
-              </p>
-              <p className="mt-4 text-sm text-tan">
-                Secondary:{" "}
-                <a href={`tel:${site.phoneSecondary.raw}`} className="text-cream hover:underline">
-                  {site.phoneSecondary.display}
-                </a>
-              </p>
-              <p className="mt-4 border-t border-line pt-4 text-sm text-tan">
-                Desi Dhaba:{" "}
-                <a
-                  href={`tel:${site.restaurant.phone.raw}`}
-                  className="text-cream hover:underline"
-                >
-                  {site.restaurant.phone.display}
-                </a>
-              </p>
+              <ul className="mt-4 space-y-4">
+                <li className="border-b border-line pb-4">
+                  <p className="text-sm text-tan">Truck stop · main</p>
+                  <a
+                    href={`tel:${site.phone.raw}`}
+                    className="mt-1 block font-display text-2xl text-cream md:text-3xl"
+                  >
+                    {site.phone.display}
+                  </a>
+                  <p className="mt-1 text-sm text-tan">Fuel, store, and workshop.</p>
+                </li>
+                <li className="border-b border-line pb-4">
+                  <p className="text-sm text-tan">Truck stop · secondary</p>
+                  <a
+                    href={`tel:${site.phoneSecondary.raw}`}
+                    className="mt-1 block font-display text-2xl text-cream md:text-3xl"
+                  >
+                    {site.phoneSecondary.display}
+                  </a>
+                </li>
+                <li>
+                  <p className="text-sm text-tan">Desi Dhaba</p>
+                  <a
+                    href={`tel:${site.restaurant.phone.raw}`}
+                    className="mt-1 block font-display text-2xl text-cream md:text-3xl"
+                  >
+                    {site.restaurant.phone.display}
+                  </a>
+                  <p className="mt-1 text-sm text-tan">
+                    Halal Pakistani and Indian restaurant · {site.restaurant.hoursShort}
+                  </p>
+                </li>
+              </ul>
             </div>
 
             <div className="card p-6">

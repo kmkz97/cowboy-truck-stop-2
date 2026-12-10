@@ -49,6 +49,11 @@ export function Footer() {
                 {site.phone.display}
               </a>
             </li>
+            <li>
+              <a href={`tel:${site.phoneSecondary.raw}`} className="hover:text-cream">
+                {site.phoneSecondary.display}
+              </a>
+            </li>
             <li>Fuel & store: {site.hours.fuel}</li>
             <li>
               Desi Dhaba:{" "}
